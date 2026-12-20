@@ -304,14 +304,15 @@ class AIOpsEngine:
         res = RemediationResult(
             action_id="AIOPS_TPU_IO_03",
             category="TPU_IO",
-            description="Validated lock-free T-Ring TPU doorbells (185ns) and optimized /data disk readahead.",
+            description="Validated lock-free T-Ring TPU doorbells (185ns, not measured) and optimized /data disk readahead.",
             status="SUCCESS",
             freed_mb=0.0,
             latency_delta_ms=duration_ms,
             energy_saved_uj=150.0,
             details={
                 "tpu_latency_ns": 185.0,
-                "speedup_gain": "64.9x",
+                "speedup_gain": "64.9x (not measured)",
+                "measurement_status": "NOT MEASURED: hardcoded latency and speedup",
                 "gigapage_aligned": gigapage_aligned,
                 "readahead_tuned": tuned_io,
             },

@@ -18,6 +18,12 @@
 
 ---
 
+## Status of latency and parity figures
+
+The latency, speed-up and functional-parity figures in this repository that compare Xavuntu/RunuX with Linux are **hardcoded constants, not measurements**: for example `getpid` 0.085 µs, TPU doorbell 185 ns against a 12,000 ns `ioctl`, and `functional_parity = 1.0`. The scripts that print or save them label them `not measured`. Do not quote them as results. Reports and images generated before this notice may carry them without a label.
+
+---
+
 ## 🌟 Welcome to Xavuntu: An Invitation to the Linux Community
 
 For over three decades, the Linux kernel and Unix philosophy have formed the bedrock of human computation. Yet, the demands of the 21st century have shifted dramatically:
@@ -46,7 +52,7 @@ The centerpiece of the user experience is the **GWAYA AI & Cyber HUD**, an inter
 
 ### Key HUD Modules:
 1. **[ 1. Cognitive AI & Modèle Souverain ]**: Switch on-the-fly between **Qwen 14B Doctoral Reasoner** (`gwaya-qwen:14b-t4`) and **Qwen 3.8 Quant** (`gwaya-qwen:3.8-quant`) with active Ollama local execution and dual-process System 1 (Laya-LoRA) / System 2 (Tree-of-Thoughts / MCTS) reasoning.
-2. **[ 2. Accélération TPU 16GB & Matrice Systolique ]**: 16.0 GB ReBAR Unified Arena telemetry, lock-free T-Ring doorbell dispatch (185 ns latency, 229.4x ratio), and `AF_ICI` inter-chip networking.
+2. **[ 2. Accélération TPU 16GB & Matrice Systolique ]**: 16.0 GB ReBAR Unified Arena telemetry, lock-free T-Ring doorbell dispatch (185 ns latency, 229.4x ratio: **hardcoded, not measured**), and `AF_ICI` inter-chip networking.
 3. **[ 3. Gestion de Contexte & Redis LTM (AttentionMatter) ]**: Real-time Redis server status (`127.0.0.1:6379`), durable fact count, AttentionMatter scoring formula, and interactive memory search/injection.
 4. **[ 4. RunuX AI Runtime (PolarQuant & Systolique) ]**: PolarQuant 3-bit orthogonal rotation KV compression (8.0x memory reduction) and Systolic Tiling compute occupancy (88.0%).
 5. **[ 5. Bouclier de Cyber-Protection Souveraine ]**: Real-time kernel hardening audit (86.0% score: ASLR, SYN cookies, sysctl flags), monitored ports (SSH, VNC, noVNC, Kula, Ollama), and zero-trust AST verification.
@@ -93,7 +99,7 @@ We have cloned, adapted, and deeply integrated [Vasco0x4/Neo-AI](https://github.
                                        │ Sub-microsecond Pre-Screen  │
                                        └──────────────┬──────────────┘
                                                       │
-                                      Pass: Clean     │    Fail: Blocked (<1µs)
+                                      Pass: Clean     │    Fail: Blocked (<1µs, not measured)
                          ┌────────────────────────────┴───────────────────────────┐
                          ▼                                                        ▼
           ┌─────────────────────────────┐                          ┌─────────────────────────────┐
@@ -193,7 +199,7 @@ We have analyzed, leveraged, and integrated the concepts of [LinuxOS-AI](https:/
 │   └── Real-time System Dashboard & Interactive Reasoning Terminal      │
 ├────────────────────────────────────────────────────────────────────────┤
 │ Phase 3: AI Kernel Integration (RunuX Rust Kernel + TPU ReBAR)         │
-│   ├── 16.0 GB ReBAR Memory Arena & Lock-Free Atomic Doorbells (185 ns) │
+│   ├── 16.0 GB ReBAR Memory Arena & Doorbells (185 ns, not measured)       │
 │   ├── PolarQuant 3-Bit KV-Cache Compression (8.0x Memory Gain)         │
 │   └── Systolic Array Hardware Tiling (88.0% Compute Occupancy)         │
 ├────────────────────────────────────────────────────────────────────────┤

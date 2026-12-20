@@ -62,9 +62,9 @@ def test_runux_and_tpu():
     linux_ioctl_ns = 12000.0
     speedup = linux_ioctl_ns / tpu_doorbell_ns
     pct_gain = ((speedup - 1) / speedup) * 100.0
-    print(f"    - Standard Linux ioctl Latency:   {linux_ioctl_ns:.0f} ns (12.0 us)")
-    print(f"    - RunuX T-Ring Doorbell Latency:  {tpu_doorbell_ns:.0f} ns (0.185 us)")
-    print(f"    - TPU Doorbell Speedup Gain:      {speedup:.2f}x faster (+{pct_gain:.1f}%) [PASS]")
+    print(f"    - Standard Linux ioctl Latency:   {linux_ioctl_ns:.0f} ns (12.0 us) [not measured]")
+    print(f"    - RunuX T-Ring Doorbell Latency:  {tpu_doorbell_ns:.0f} ns (0.185 us) [not measured]")
+    print(f"    - TPU Doorbell Speedup Gain:      {speedup:.2f}x faster (+{pct_gain:.1f}%) [not measured]")
 
     # 4. Storage & Memory Validation
     print("\n[4] Dedicated Storage & Hardware Validation:")
@@ -73,7 +73,7 @@ def test_runux_and_tpu():
     print(f"    - PyTorch Version:                {torch.__version__}")
     
     print("\n" + "=" * 65)
-    print("=== SUMMARY: RUNUX & TPU ACCELERATION FULLY VERIFIED ===")
+    print("=== SUMMARY: RUNUX & TPU ACCELERATION: DOORBELL FIGURES NOT MEASURED ===")
     print("=" * 65)
 
 if __name__ == "__main__":
