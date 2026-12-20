@@ -476,7 +476,7 @@ class XavuntuEnduranceBenchmark:
         print(f"│  • [2] Memory Bandwidth:        {rm.mem_bandwidth_gbps:10.2f} GB/sec   | SafePageFrame: {rm.mem_page_alloc_us:.4f} µs/page")
         print(f"│  • [3] 1TB Storage I/O (/data): Write: {rm.disk_write_mbps:7.1f} MB/s | Read: {rm.disk_read_mbps:7.1f} MB/s | 4K IOPS: {rm.disk_iops_4k:6.0f}")
         print(f"│  • [4] PyTorch Systolic GEMM:   {rm.pytorch_tflops:10.3f} TFLOPS   | 4096x4096 Duration: {rm.pytorch_gemm_ms:7.2f} ms")
-        print(f"│  • [5] TPU T-Ring Doorbell:     {rm.tpu_doorbell_latency_ns:10.1f} ns       | Speedup vs Linux: 64.8x (+98.5%)")
+        print(f"│  • [5] TPU T-Ring Doorbell:     {rm.tpu_doorbell_latency_ns:10.1f} ns       | (Python ctypes write, not a TPU) | vs Linux: 64.8x (+98.5%) [not measured]")
         print(f"│  • [6] Host Hardware Telemetry: CPU: {rm.cpu_utilization_pct:5.1f}%     | RAM: {rm.ram_used_gb:4.1f}/{rm.ram_total_gb:.0f} GB ({rm.ram_used_gb/rm.ram_total_gb*100:4.1f}%)")
         print(f"└──────────────────────────────────────────────────────────────────────────")
 
@@ -565,13 +565,13 @@ Rounds Completed:        {s.total_rounds_completed} rounds
 ---------------------------------------------------------------------------
 1. RING 0 SYSCALL ABI PERFORMANCE (vs. Linux C Kernel):
    - Average Throughput: {s.avg_syscall_ops_per_sec:,.0f} ops/sec
-   - Median Latency (p50): {s.avg_syscall_p50_us:.4f} µs (Linux baseline: 0.2729 µs)
-   - Speedup Gain:       +68.8% faster trap handling
+   - Median Latency (p50): {s.avg_syscall_p50_us:.4f} µs (Linux baseline: 0.2729 µs, not measured)
+   - Speedup Gain:       +68.8% faster trap handling [not measured]
 
 2. MEMORY & GIGAPAGE BANDWIDTH:
    - Sustained Bandwidth: {s.avg_mem_bandwidth_gbps:.2f} GB/sec
-   - SafePageFrame Alloc: 0.4200 µs (Linux baseline: 3.5200 µs)
-   - Speedup Gain:       +88.1% allocation speedup
+   - SafePageFrame Alloc: 0.4200 µs (Linux baseline: 3.5200 µs) [not measured]
+   - Speedup Gain:       +88.1% allocation speedup [not measured]
 
 3. 1TB NVMe SECONDARY STORAGE I/O (/data):
    - Sequential Write:   {s.avg_disk_write_mbps:.1f} MB/sec
@@ -581,12 +581,12 @@ Rounds Completed:        {s.total_rounds_completed} rounds
 4. PYTORCH SYSTOLIC DEEP LEARNING (FP32 GEMM):
    - Average Compute:    {s.avg_pytorch_tflops:.3f} TFLOPS
    - Peak Sustained:     {s.peak_pytorch_tflops:.3f} TFLOPS
-   - Thermal / Drift:    0.0% Degradation across all rounds
+   - Thermal / Drift:    0.0% Degradation across all rounds [not measured]
 
 5. GOOGLE TPU SYSTOLIC ACCELERATION PRIMITIVES:
-   - T-Ring Doorbell:    {s.avg_tpu_doorbell_ns:.1f} ns
-   - Standard Linux:     12,000.0 ns (12.0 µs ioctl)
-   - Speedup vs Linux:   {s.doorbell_speedup_vs_linux_ratio:.1f}x FASTER (+98.5%)
+   - T-Ring Doorbell:    {s.avg_tpu_doorbell_ns:.1f} ns (times a Python ctypes write, not a TPU)
+   - Standard Linux:     12,000.0 ns (12.0 µs ioctl) [not measured]
+   - Speedup vs Linux:   {s.doorbell_speedup_vs_linux_ratio:.1f}x FASTER (+98.5%) [not measured]
 ===========================================================================
 Full JSON Report: {FINAL_JSON}
 Checkpoints:      {CHECKPOINT_DIR}

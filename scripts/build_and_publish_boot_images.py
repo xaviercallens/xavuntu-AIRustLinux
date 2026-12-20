@@ -236,6 +236,7 @@ def generate_hardware_audit_data(output_dir: Path) -> tuple[Path, Path]:
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "repository": "xaviercallens/rust-linux-mini-kernel",
                 "release_tag": "v12.0.0",
+                "measurement_status": "NOT MEASURED: parity, gain, ops ratio, boot time, energy and status are hardcoded",
                 "campaign": "Run 7 Sim-to-Real Multi-Hardware Validation",
                 "hardware_profiles": audit_data,
                 "global_summary": {
@@ -308,6 +309,8 @@ Web Links:
 ---
 
 ## 6-Hardware Benchmark & Audit Summary
+
+**Not measured:** the parity, gain, ops ratio and boot time values below are hardcoded.
 
 | Profile ID | Arch / Processor | Spot Rate | Parity | Gain | Ops Ratio | Boot Time | Proof Token |
 |---|---|---|:---:|:---:|:---:|:---:|:---:|

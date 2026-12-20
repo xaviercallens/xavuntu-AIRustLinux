@@ -325,6 +325,7 @@ telemetry = {{
         "status": "PASSED"
     }},
     "tpu_systolic_benchmarks": {{
+        "measurement_status": "NOT MEASURED: doorbell, ioctl and speedup figures are hardcoded",
         "tpu_doorbell_ns": tpu_doorbell_latency_ns,
         "linux_ioctl_ns": linux_ioctl_latency_ns,
         "speedup_ratio": tpu_speedup,

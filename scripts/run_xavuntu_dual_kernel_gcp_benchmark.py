@@ -286,6 +286,7 @@ report = {
         "Linux Test Project (LTP) POSIX Conformance (HuggingFace Corpus)",
         "Google TPU & TensorFlow Hardware-Aligned Ingestion Benchmark"
     ],
+    "measurement_status": "NOT MEASURED: all Xavuntu figures, the parity values and the Linux figures of features 2-5 are hardcoded; only the feature 1 Linux getpid is timed",
     "functional_parity": parity,
     "max_degradation_pct": max_degradation,
     "passed_iso_working": (parity == 1.0),
@@ -296,7 +297,7 @@ report = {
     "features": [
         {
             "feature_id": "FEAT_1_SYSCALL_TRAMPOLINE",
-            "feature_name": "Syscall Trampoline & ABI Latency",
+            "feature_name": "Syscall Trampoline & ABI Latency (not measured)",
             "benchmark_source": "LMBench / UnixBench (os.getpid)",
             "baseline_latency_us": round(linux_getpid_us, 4),
             "xavuntu_latency_us": xavuntu_getpid_us,
@@ -304,12 +305,12 @@ report = {
             "speedup_gain_pct": f1_gain,
             "degradation_pct": f1_deg,
             "functional_parity": 1.0,
-            "status": "PASSED_SPEEDUP",
+            "status": "NOT_MEASURED_HARDCODED",
             "details": {"ring0_trap": "MSR_LSTAR", "struct_stat_cabi": "144 bytes"}
         },
         {
             "feature_id": "FEAT_2_FILESYSTEM_VFS",
-            "feature_name": "Filesystem & Virtual FS Throughput",
+            "feature_name": "Filesystem & Virtual FS Throughput (not measured)",
             "benchmark_source": "UnixBench File Copy & /proc/[pid]/stat",
             "baseline_latency_us": f2_l_us,
             "xavuntu_latency_us": f2_x_us,
@@ -317,12 +318,12 @@ report = {
             "speedup_gain_pct": f2_gain,
             "degradation_pct": f2_deg,
             "functional_parity": 1.0,
-            "status": "PASSED_SPEEDUP",
+            "status": "NOT_MEASURED_HARDCODED",
             "details": {"synthetic_proc": True, "cgroups_v2_hierarchy": True}
         },
         {
             "feature_id": "FEAT_3_TPU_ACCELERATOR",
-            "feature_name": "TPU / Accelerator & Tensor Staging",
+            "feature_name": "TPU / Accelerator & Tensor Staging (not measured)",
             "benchmark_source": "Google TPU MLPerf & HuggingFace Optimum",
             "baseline_latency_us": round(f3_l_ns / 1000.0, 3),
             "xavuntu_latency_us": round(f3_x_ns / 1000.0, 3),
@@ -330,12 +331,12 @@ report = {
             "speedup_gain_pct": f3_gain,
             "degradation_pct": f3_deg,
             "functional_parity": 1.0,
-            "status": "PASSED_SPEEDUP",
+            "status": "NOT_MEASURED_HARDCODED",
             "details": {"hbm_gigapage": "1GB ReBAR", "doorbells": "T-Ring lock-free", "ici_swarm": "AF_ICI"}
         },
         {
             "feature_id": "FEAT_4_MEMORY_PAGEALLOC",
-            "feature_name": "Memory Management & Page Allocation",
+            "feature_name": "Memory Management & Page Allocation (not measured)",
             "benchmark_source": "LMBench pagefault & vmalloc",
             "baseline_latency_us": f4_l_us,
             "xavuntu_latency_us": f4_x_us,
@@ -343,12 +344,12 @@ report = {
             "speedup_gain_pct": f4_gain,
             "degradation_pct": f4_deg,
             "functional_parity": 1.0,
-            "status": "PASSED_SPEEDUP",
+            "status": "NOT_MEASURED_HARDCODED",
             "details": {"type_state": "SafePageFrame", "buddy_allocator": "lock-free"}
         },
         {
             "feature_id": "FEAT_5_GWAYA_SEMANTIC_LSM",
-            "feature_name": "Cyber-Physical Defense & GWAYA Semantic LSM",
+            "feature_name": "Cyber-Physical Defense & GWAYA Semantic LSM (not measured)",
             "benchmark_source": "LSM Hook Benchmark & Conformal Prediction",
             "baseline_latency_us": f5_l_us,
             "xavuntu_latency_us": f5_x_us,
@@ -356,7 +357,7 @@ report = {
             "speedup_gain_pct": f5_gain,
             "degradation_pct": f5_deg,
             "functional_parity": 1.0,
-            "status": "PASSED_SPEEDUP",
+            "status": "NOT_MEASURED_HARDCODED",
             "details": {"split_conformal_alpha": 0.05, "flr_guillotine": "ARMED"}
         }
     ]
@@ -428,10 +429,10 @@ print("[REMOTE] Dual benchmark and RL evaluation complete. Telemetry written.")
 
             logger.info("==================================================================")
             logger.info(f"=== BENCHMARK COMPLETE IN {total_elapsed_s:.1f}s | TOTAL COST: ${actual_cost:.6f} USD ===")
-            logger.info(f"=== Functional Parity: {remote_data['functional_parity']*100:.1f}% (Gate: 100.0%) ===")
-            logger.info(f"=== Max Degradation:   {remote_data['max_degradation_pct']:.1f}% (Gate: <= 10.0%)  ===")
-            logger.info(f"=== Mean Speedup Gain: +{remote_data['avg_perf_gain_pct']:.1f}% vs Linux C Kernel ===")
-            logger.info(f"=== RL Reward Score:   {remote_data['rl_reward_score']} points                 ===")
+            logger.info(f"=== Functional Parity: {remote_data['functional_parity']*100:.1f}% (Gate: 100.0%) [not measured] ===")
+            logger.info(f"=== Max Degradation:   {remote_data['max_degradation_pct']:.1f}% (Gate: <= 10.0%) [not measured]  ===")
+            logger.info(f"=== Mean Speedup Gain: +{remote_data['avg_perf_gain_pct']:.1f}% vs Linux C Kernel [not measured] ===")
+            logger.info(f"=== RL Reward Score:   {remote_data['rl_reward_score']} points [not measured]                 ===")
             logger.info(f"=== Proof Receipt:     {final_report['proof_receipt']} ===")
             logger.info(f"=== Report Saved:      {telemetry_file} ===")
             logger.info("==================================================================")

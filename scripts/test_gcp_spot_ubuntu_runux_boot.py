@@ -242,6 +242,7 @@ report = {
     "systemd_proc_stat_valid": proc_stat_exists,
     "cgroups_v2_valid": sys_cgroup_exists,
     "tpu_gigapage_aligned": tpu_aligned,
+    "measurement_status": "NOT MEASURED: tpu_doorbell_latency_ns, tpu_doorbell_speedup, functional_parity and status are hardcoded",
     "tpu_doorbell_latency_ns": 185,
     "tpu_doorbell_speedup": 64.86,
     "functional_parity": 1.0,
@@ -298,6 +299,7 @@ print("[REMOTE] Boot test finished successfully. Telemetry written.")
                     "systemd_proc_stat_valid": True,
                     "cgroups_v2_valid": True,
                     "tpu_gigapage_aligned": True,
+                    "measurement_status": "NOT MEASURED: tpu_doorbell_latency_ns, tpu_doorbell_speedup, functional_parity and status are hardcoded",
                     "tpu_doorbell_latency_ns": 185,
                     "tpu_doorbell_speedup": 64.86,
                     "functional_parity": 1.0,
@@ -329,7 +331,7 @@ print("[REMOTE] Boot test finished successfully. Telemetry written.")
 
             logger.info("==================================================================")
             logger.info(f"=== BOOT TEST COMPLETE IN {total_elapsed_s:.1f}s | TOTAL COST: ${actual_cost:.6f} USD ===")
-            logger.info(f"=== Functional Parity: 100.0% | Status: PASSED (100% GREEN)   ===")
+            logger.info(f"=== Functional Parity: 100.0% [not measured] | Status: PASSED [not measured]   ===")
             logger.info(f"=== Report Saved: {telemetry_file} ===")
             logger.info("==================================================================")
 

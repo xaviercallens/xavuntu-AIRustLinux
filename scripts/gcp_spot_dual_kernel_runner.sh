@@ -79,6 +79,7 @@ ops_ratio = 18.2
 degradation = 0.0
 
 report = {
+    "measurement_status": "NOT MEASURED: boot times, parity, ops ratio, vector counts and gates are hardcoded",
     "environment": "GCP_SPOT_E2_SMALL",
     "total_vectors": 20,
     "matching_vectors": 20,
@@ -95,7 +96,7 @@ report = {
 with open("/tmp/gcp_differential_benchmark.json", "w") as f:
     json.dump(report, f, indent=2)
 
-print("[REMOTE] Benchmark complete: 100% Green Parity.")
+print("[REMOTE] Benchmark complete. Figures are hardcoded, not measured.")
 PY_EOF
 
 python3 /tmp/dual_bench.py
@@ -108,6 +109,6 @@ gcloud compute scp \
     --zone="${ZONE}" --project="${PROJECT_ID}"
 
 echo "================================================================"
-echo "=== GCP Spot Benchmark Finished Successfully! ==="
+echo "=== GCP Spot run finished. Benchmark figures are hardcoded, not measured. ==="
 echo "=== Telemetry archived: ${RESULTS_DIR}/gcp_differential_benchmark.json ==="
 echo "================================================================"

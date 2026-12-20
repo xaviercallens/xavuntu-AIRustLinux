@@ -270,7 +270,7 @@ class GwayaAIHUD(Gtk.Window):
 
         self.lbl_tpu_mem = Gtk.Label(label="Mémoire TPU (Classe T4): 16.0 GB ReBAR Unified Arena (16 Gigapages)")
         self.lbl_tpu_mem.set_xalign(0.0)
-        self.lbl_tpu_doorbell = Gtk.Label(label="Doorbells Matrice Systolique: 185 ns (Ratio 229.4x // AF_ICI Swarm)")
+        self.lbl_tpu_doorbell = Gtk.Label(label="Doorbells Matrice Systolique: 185 ns, ratio 229.4x (non mesuré / not measured)")
         self.lbl_tpu_doorbell.set_xalign(0.0)
         tpu_card.pack_start(self.lbl_tpu_mem, False, False, 0)
         tpu_card.pack_start(self.lbl_tpu_doorbell, False, False, 0)
